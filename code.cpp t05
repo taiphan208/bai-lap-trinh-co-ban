@@ -1,0 +1,54 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+const double THUE = 0.08;   // thuế VAT 8% (hằng số, không thể bị sửa)
+
+// Kiểm tra dữ liệu: q từ 1 đến 100, p không âm
+bool hopLe(int q, double p) {
+    return q >= 1 && q <= 100 && p >= 0;
+}
+
+// Tạm tính = số lượng x đơn giá
+double tinhTamTinh(int q, double p) {
+    return q * p;
+}
+
+// VAT = 8% của tạm tính
+double tinhVAT(double tamTinh) {
+    return tamTinh * THUE;
+}
+
+// Ghi VAT và tổng ra biến của hàm gọi thông qua tham chiếu
+void tinhKetQua(double tamTinh, double &vat, double &tong) {
+    vat = tinhVAT(tamTinh);
+    tong = tamTinh + vat;
+}
+
+int main() {
+    int q;
+    double p;
+
+    cout << "Nhap so luong q (1-100): ";
+    cin >> q;
+    cout << "Nhap don gia p (>= 0): ";
+    cin >> p;
+
+    // !cin: người dùng nhập chữ hoặc ký tự không phải số
+    if (!cin || !hopLe(q, p)) {
+        cout << "Loi du lieu: q phai tu 1 den 100 va p >= 0." << endl;
+        return 0;
+    }
+
+    double tamTinh = tinhTamTinh(q, p);
+    double vat = 0, tong = 0;   // biến cục bộ của main
+
+    cout << fixed << setprecision(0);
+    cout << "Tam tinh: " << tamTinh << endl;
+    cout << "Truoc khi goi tinhKetQua: VAT = " << vat << ", Tong = " << tong << endl;
+
+    tinhKetQua(tamTinh, vat, tong);
+
+    cout << "Sau khi goi tinhKetQua:   VAT = " << vat << ", Tong = " << tong << endl;
+    return 0;
+}
